@@ -1,0 +1,49 @@
+version: "3.9"
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: local_sports_mysql
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_DATABASE: local_sportsuser
+      MYSQL_USER: sportsuser
+      MYSQL_PASSWORD: Poojitha@12345
+      MYSQL_ROOT_PASSWORD: rootpassword
+    volumes:
+      - mysql_data:/var/lib/mysql
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./sports-backend
+      dockerfile: Dockerfile
+    container_name: sports_backend
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/local_sportsuser
+      SPRING_DATASOURCE_USERNAME: sportsuser
+      SPRING_DATASOURCE_PASSWORD: Poojitha@12345
+      SPRING_DATASOURCE_DRIVER_CLASS_NAME: com.mysql.cj.jdbc.Driver
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_JPA_SHOW_SQL: "true"
+      SPRING_JPA_PROPERTIES_HIBERNATE_DIALECT: org.hibernate.dialect.MySQL8Dialect
+    depends_on:
+      - mysql
+    restart: unless-stopped
+
+  frontend:
+    build: 
+      context: ./CICD_PROJECT/sportsleague   # ✅ Correct path to frontend project
+      dockerfile: Dockerfile
+    container_name: sports_frontend
+    ports:
+      - "5173:5173"
+    stdin_open: true
+    tty: true
+    restart: unless-stopped
+
+volumes:
+  mysql_data:

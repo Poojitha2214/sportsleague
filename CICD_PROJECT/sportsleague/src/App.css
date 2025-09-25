@@ -1,0 +1,74 @@
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body, #root, app-root {
+  font-family: system-ui, Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-image: url('./assets/unnamed.png');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  color: #eee;
+  min-height: 100vh;
+}
+main {
+  min-height: calc(100vh - 110px);
+  padding-top: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.center-content {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+nav {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+nav a {
+  color: #9bdcff;
+  text-decoration: none;
+  margin-right: 8px;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+input {
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid #333;
+  background: #1a1a1a;
+  color: #eee;
+}
+
+button {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #333;
+  background: #222;
+  color: #eee;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #2d2d2d;
+}
+
+ul {
+  list-style: disc;
+  padding-left: 20px;
+}
